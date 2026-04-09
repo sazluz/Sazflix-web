@@ -42,6 +42,12 @@ export const siteConfig: SiteConfigType = {
       icon: <IoInformationCircleOutline className="size-full" />,
       activeIcon: <IoInformationCircle className="size-full" />,
     },
+    {
+      label: "Test",
+      href: "/about",
+      icon: <IoInformationCircleOutline className="size-full" />,
+      activeIcon: <IoInformationCircle className="size-full" />,
+    },
   ],
   themes: [
     {
