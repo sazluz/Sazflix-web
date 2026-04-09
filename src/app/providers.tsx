@@ -36,7 +36,6 @@ export default function Providers({ children }: PropsWithChildren) {
           }}
         />
         <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem>
-          {/* https://github.com/vercel/next.js/discussions/61654#discussioncomment-8480088 */}
           <Suspense>
             <ProgressProvider
               options={{ showSpinner: false }}

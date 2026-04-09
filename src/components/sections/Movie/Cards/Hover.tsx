@@ -111,7 +111,7 @@ const HoverPosterCard: React.FC<{ id: number; fullWidth?: boolean }> = ({ id, fu
                 as={Link}
                 href={`/movie/${movie.id}/player`}
                 fullWidth
-                color="primary"
+                color="secondary"
                 variant="shadow"
                 startContent={<Icon icon="solar:play-circle-bold" fontSize={24} />}
               >

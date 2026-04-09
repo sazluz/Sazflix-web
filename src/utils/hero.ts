@@ -12,7 +12,7 @@ export default heroui({
       colors: {
         background: "#0D0C0F",
         //@ts-expect-error this is a custom color name
-        "secondary-background": "#18181B",
+        "secondary-background": "#1b1918",
       },
     },
   },

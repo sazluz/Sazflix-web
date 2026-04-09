@@ -42,7 +42,7 @@ const UserProfileButton: React.FC = () => {
           if (!success) {
             return setLogout(false);
           }
-          return router.push("/auth");
+          return router.push("");
         },
         icon: logout ? <Spinner size="sm" color="danger" /> : <Logout />,
         color: "danger",
@@ -61,7 +61,7 @@ const UserProfileButton: React.FC = () => {
     <Button
       title={guest ? "Login" : user.username}
       variant="light"
-      href={guest ? "/auth" : undefined}
+      href={guest ? "/" : undefined}
       as={guest ? Link : undefined}
       isIconOnly={guest || mobile}
       endContent={

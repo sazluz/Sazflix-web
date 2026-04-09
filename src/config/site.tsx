@@ -14,8 +14,8 @@ import {
 import { TbFolder, TbFolderFilled } from "react-icons/tb";
 
 export const siteConfig: SiteConfigType = {
-  name: "Cinextma",
-  description: "Your only choice for a free movies and tv shows streaming website.",
+  name: "Sazflix",
+  description: "Your choice to watch movies and series",
   favicon: "/favicon.ico",
   navItems: [
     {
@@ -35,12 +35,6 @@ export const siteConfig: SiteConfigType = {
       href: "/search",
       icon: <BiSearchAlt2 className="size-full" />,
       activeIcon: <BiSolidSearchAlt2 className="size-full" />,
-    },
-    {
-      label: "Library",
-      href: "/library",
-      icon: <TbFolder className="size-full" />,
-      activeIcon: <TbFolderFilled className="size-full" />,
     },
     {
       label: "About",
@@ -128,7 +122,7 @@ export const siteConfig: SiteConfigType = {
     ],
   },
   socials: {
-    github: "https://github.com/wisnuwirayuda15/cinextma",
+    github: "https://github.com/sazluz",
   },
 };
 
