@@ -39,43 +39,26 @@ const AdsWarning: React.FC = () => {
     >
       <ModalContent>
         <ModalHeader className="flex flex-col gap-1 text-center text-3xl uppercase">
-          Before you watch!
+          Welcome to Sazflix!
         </ModalHeader>
         <ModalBody>
           <ScrollShadow hideScrollBar className="space-y-4">
             <p className="text-center">
-              As our content is hosted by various third party providers, you may encounter pop up
-              advertisements while streaming. To improve your viewing experience, we suggest using
-              an ad-blocker like{" "}
-              <Link
-                showAnchorIcon
-                isExternal
-                color="danger"
-                href="https://ublockorigin.com/"
-                underline="hover"
-                className="font-semibold"
-              >
-                uBlock Origin
-              </Link>{" "}
-              or{" "}
-              <Link
-                showAnchorIcon
-                isExternal
-                color="success"
-                href="https://adguard.com/"
-                underline="hover"
-                className="font-semibold"
-              >
-                AdGuard
-              </Link>
-              . Please be aware that we don't have control over the ads displayed and cannot be held
-              responsible for their content or any issues they may cause.
+              We're glad you're here! To help us keep providing great movies and series, you can:
+            </p>
+            <ul className="list-disc list-inside text-center space-y-2">
+              <li>⭐ Bookmark our website for easy access</li>
+              <li>🔗 Share Sazflix with your friends and family</li>
+              <li>💖 Support us with a donation to keep the service running</li>
+            </ul>
+            <p className="text-center mt-2">
+              Every little help counts and we really appreciate your support!
             </p>
           </ScrollShadow>
         </ModalBody>
         <ModalFooter className="justify-center">
           <Button color="primary" variant="shadow" onPress={handleSeen}>
-            Okay, I understand
+            Got it!
           </Button>
         </ModalFooter>
       </ModalContent>

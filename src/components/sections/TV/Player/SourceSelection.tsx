@@ -29,22 +29,7 @@ const TvShowPlayerSourceSelection: React.FC<TvShowPlayerSourceSelectionProps> = 
     >
       <div className="flex flex-col gap-4 p-5">
         <div className="space-y-2 px-1 py-2">
-          <div className="flex items-center gap-2">
-            <Star className="text-warning-500" />
-            <span>Recommended</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Rocket className="text-danger-500" />
-            <span>Fast hosting</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Clock className="text-success-500" />
-            <span>Watch Progress Support</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Ads className="text-primary-500" />
-            <span>May contain popup ads</span>
-          </div>
+          
         </div>
         <SelectButton
           color="warning"
