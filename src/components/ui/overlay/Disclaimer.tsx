@@ -108,8 +108,6 @@ const Disclaimer: React.FC = () => {
               <DisclaimerParagraph
                 key={paragraph.id}
                 content={paragraph.content}
-                emphasis={paragraph.emphasis}
-                continuation={paragraph.continuation}
               />
             ))}
           </ScrollShadow>
