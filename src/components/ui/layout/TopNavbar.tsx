@@ -59,7 +59,7 @@ const TopNavbar = () => {
       )}
       <NavbarContent justify="end">
         <NavbarItem className="flex gap-1">
-          <ThemeSwitchDropdown />
+          {/* <ThemeSwitchDropdown /> */}
           <FullscreenToggleButton />
           <UserProfileButton />
         </NavbarItem>

@@ -28,8 +28,8 @@ const BrandLogo: React.FC<BrandLogoProps> = ({ animate = false, className }) => 
           className,
         )}
       >
-        CINE{" "}
-        <span>
+        <img src="https://saz-flix-yxim.vercel.app/logo.png" width="200px" /></span>
+        {/* <span>
           <Next
             className={cn("size-full px-[2px] transition-colors", {
               "text-primary": content === "movie",
@@ -38,7 +38,7 @@ const BrandLogo: React.FC<BrandLogoProps> = ({ animate = false, className }) => 
           />
         </span>{" "}
         TMA
-      </span>
+      </span> */}
     </Link>
   );
 };
