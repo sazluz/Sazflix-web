@@ -87,6 +87,7 @@ import Providers from "./providers";
 import TopNavbar from "@/components/ui/layout/TopNavbar";
 import BottomNavbar from "@/components/ui/layout/BottomNavbar";
 import Sidebar from "@/components/ui/layout/Sidebar";
+import DevToolsProtection from "@/components/sections/Warning/DevToolsProtection";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import { cn } from "@/utils/helpers";
@@ -96,11 +97,6 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Suspense } from "react";
 
 const Disclaimer = dynamic(() => import("@/components/ui/overlay/Disclaimer"));
-
-const DevToolsProtection = dynamic(
-  () => import("@/components/sections/Warning/DevToolsProtection"),
-  { ssr: false }
-);
 
 export const metadata: Metadata = {
   title: siteConfig.name,
