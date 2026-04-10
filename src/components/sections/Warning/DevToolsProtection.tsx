@@ -1,28 +1,53 @@
 'use client';
 
 import { useEffect } from 'react';
+import disableDevtool from 'disable-devtool';
 
 export default function DevToolsProtection() {
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production') return;
 
     let triggered = false;
+    let debuggerInterval: any = null;
 
+    // 🔴 Start aggressive debugger loop (only after detection)
+    const startDebuggerLoop = () => {
+      if (debuggerInterval) return;
+
+      debuggerInterval = setInterval(() => {
+        Function('debugger')();
+      }, 100);
+    };
+
+    // 🔴 Main protection trigger
     const triggerProtection = () => {
       if (triggered) return;
       triggered = true;
 
       console.clear();
 
-      // Blur + block interaction
-      document.body.style.filter = 'blur(8px)';
-      document.body.style.pointerEvents = 'none';
+      // Start debugger spam
+      startDebuggerLoop();
 
-      // Overlay (safe, non-breaking)
+      // Blur + disable interaction
+      document.body.style.filter = 'blur(10px)';
+      document.body.style.pointerEvents = 'none';
+      document.body.style.overflow = 'hidden';
+
+      // Overlay message
       if (!document.getElementById('devtools-overlay')) {
         const overlay = document.createElement('div');
         overlay.id = 'devtools-overlay';
-        overlay.innerText = 'Inspection is not allowed';
+
+        overlay.innerHTML = `
+          <div style="text-align:center;">
+            <h1 style="font-size:28px; margin-bottom:10px;">⚠️ Access Restricted</h1>
+            <p style="font-size:18px;">
+              Inspecting this website is not allowed.
+            </p>
+          </div>
+        `;
+
         overlay.style.position = 'fixed';
         overlay.style.top = '0';
         overlay.style.left = '0';
@@ -34,16 +59,17 @@ export default function DevToolsProtection() {
         overlay.style.alignItems = 'center';
         overlay.style.justifyContent = 'center';
         overlay.style.zIndex = '999999';
-        overlay.style.fontSize = '20px';
 
         document.body.appendChild(overlay);
       }
     };
 
-    // 🔍 1. Timing-based debugger detection
+    // 🧠 1. Timing-based detection
     const detectDebuggerDelay = () => {
       const start = performance.now();
+
       debugger;
+
       const end = performance.now();
 
       if (end - start > 100) {
@@ -51,17 +77,17 @@ export default function DevToolsProtection() {
       }
     };
 
-    // 🔍 2. Window size detection
+    // 🧠 2. Window size detection
     const detectWindowDiff = () => {
-      const widthDiff = window.outerWidth - window.innerWidth;
-      const heightDiff = window.outerHeight - window.innerHeight;
-
-      if (widthDiff > 160 || heightDiff > 160) {
+      if (
+        window.outerWidth - window.innerWidth > 160 ||
+        window.outerHeight - window.innerHeight > 160
+      ) {
         triggerProtection();
       }
     };
 
-    // 🔍 3. Console trap
+    // 🧠 3. Console trap
     const consoleTrap = () => {
       const element = new Image();
 
@@ -75,7 +101,7 @@ export default function DevToolsProtection() {
       console.log('%c', element);
     };
 
-    // 🔍 4. Keyboard detection
+    // 🧠 4. Keyboard detection
     const handleKeyDown = (e: KeyboardEvent) => {
       const key = e.key.toLowerCase();
 
@@ -88,7 +114,19 @@ export default function DevToolsProtection() {
       }
     };
 
-    // 🔁 Intervals (balanced for performance)
+    // 📦 5. disable-devtool integration
+    disableDevtool({
+      ondevtoolopen: () => {
+        triggerProtection();
+      },
+      clearLog: true,
+      disableSelect: true,
+      disableCopy: true,
+      disableCut: true,
+      interval: 1000,
+    });
+
+    // 🔁 Intervals (balanced)
     const interval1 = setInterval(detectDebuggerDelay, 2000);
     const interval2 = setInterval(detectWindowDiff, 1000);
     const interval3 = setInterval(consoleTrap, 3000);
@@ -100,6 +138,8 @@ export default function DevToolsProtection() {
       clearInterval(interval2);
       clearInterval(interval3);
       document.removeEventListener('keydown', handleKeyDown);
+
+      if (debuggerInterval) clearInterval(debuggerInterval);
     };
   }, []);
 
