@@ -151,9 +151,9 @@ export const mutateTvShowTitle = (tv?: TvShowDetails | TV, language: string = "i
 export const getLoadingLabel = (): string => {
   const labels = [
     "Chill dude, even Netflix loads slow sometimes...",
+    "Still buffering... blame your WiFi not me...",
     "Hold up, server grabbing a coffee real quick...",
     "Movie’s on a smoke break, brb...",
-    "Still buffering... blame your WiFi not me...",
     "Lowkey this loading screen more fire than the movie...",
     "Relax, director’s adding a secret cutscene...",
     "Bruh... even your ex moved on faster than this load...",
@@ -173,12 +173,9 @@ export const getLoadingLabel = (): string => {
     "Yo, film stuck in traffic right now...",
     "Hold tight, server updating its relationship status...",
     "Buffering harder than me tryna wake up early...",
-    "Server said ‘brb, bathroom break’...",
-    "Loading like my paycheck… always late...",
     "Plot twist: the movie is buffering forever...",
     "Server binge-watching before sending it to you...",
     "WiFi acting sus rn, just wait...",
-    "Chillax, the movie downloading from dial-up...",
     "Server just rage quit, loading anyway...",
     "Lowkey I think the server fell asleep...",
     "Buffering like grandma typing on phone...",
